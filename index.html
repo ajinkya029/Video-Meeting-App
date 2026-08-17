@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MeetNow - Video Meeting App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         JOIN SCREEN
+    ========================== -->
+
+    <section class="join-screen" id="joinScreen">
+
+        <div class="join-card">
+
+            <div class="brand">
+                <div class="brand-icon">📹</div>
+                <h1>MeetNow</h1>
+            </div>
+
+            <p class="subtitle">
+                Simple, fast and secure video meetings.
+            </p>
+
+            <div class="preview-wrapper">
+
+                <video id="joinVideo" autoplay muted playsinline>
+                </video>
+
+                <div class="camera-off" id="joinCameraOff">
+                    <span>📷</span>
+                    <p>Camera is off</p>
+                </div>
+
+            </div>
+
+            <div class="name-input">
+
+                <label for="username">Your Name</label>
+
+                <input type="text" id="username" placeholder="Enter your name" maxlength="30">
+
+            </div>
+
+            <div class="join-actions">
+
+                <button class="secondary-btn" id="joinMicBtn">
+                    🎤 Mic On
+                </button>
+
+                <button class="secondary-btn" id="joinCameraBtn">
+                    📹 Camera On
+                </button>
+
+            </div>
+
+            <button class="join-btn" id="startMeetingBtn">
+                Join Meeting
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MEETING SCREEN
+    ========================== -->
+
+    <main class="meeting-screen hidden" id="meetingScreen">
+
+        <!-- Header -->
+
+        <header class="meeting-header">
+
+            <div class="header-left">
+
+                <div class="brand small">
+                    <div class="brand-icon">📹</div>
+                    <h2>MeetNow</h2>
+                </div>
+
+                <div class="meeting-info">
+
+                    <span>Meeting ID</span>
+
+                    <strong id="meetingId">
+                        ----
+                    </strong>
+
+                    <button id="copyMeetingId" title="Copy Meeting ID">
+                        📋
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <span class="recording">
+                    <span class="record-dot"></span>
+                    Meeting
+                </span>
+
+                <span id="meetingTimer">
+                    00:00
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+
+        <div class="meeting-content">
+
+            <!-- Video Area -->
+
+            <section class="video-area" id="videoArea">
+
+                <div class="video-grid" id="videoGrid">
+
+                    <!-- Local Video -->
+
+                    <div class="video-card local-video">
+
+                        <video id="localVideo" autoplay muted playsinline>
+                        </video>
+
+                        <div class="video-placeholder hidden" id="localPlaceholder">
+
+                            <div class="avatar">
+                                Y
+                            </div>
+
+                            <span>Camera Off</span>
+
+                        </div>
+
+                        <div class="participant-name">
+                            <span id="localName">
+                                You
+                            </span>
+
+                            <span class="mic-status" id="localMicStatus">
+                                🎤
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Demo Participants -->
+
+                    <div class="video-card participant">
+
+                        <div class="fake-video avatar-video">
+                            <div class="large-avatar">A</div>
+                        </div>
+
+                        <div class="participant-name">
+                            <span>Alex</span>
+                            <span>🎤</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="video-card participant">
+
+                        <div class="fake-video avatar-video">
+                            <div class="large-avatar">S</div>
+                        </div>
+
+                        <div class="participant-name">
+                            <span>Sarah</span>
+                            <span>🔇</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="video-card participant">
+
+                        <div class="fake-video avatar-video">
+                            <div class="large-avatar">R</div>
+                        </div>
+
+                        <div class="participant-name">
+                            <span>Rahul</span>
+                            <span>🎤</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sidebar -->
+
+            <aside class="sidebar" id="sidebar">
+
+                <div class="sidebar-header">
+
+                    <div class="tabs">
+
+                        <button class="tab active" data-tab="participants">
+                            Participants
+                        </button>
+
+                        <button class="tab" data-tab="chat">
+                            Chat
+                        </button>
+
+                    </div>
+
+                    <button class="close-sidebar" id="closeSidebar">
+                        ✕
+                    </button>
+
+                </div>
+
+
+                <!-- Participants -->
+
+                <div class="sidebar-content" id="participantsTab">
+
+                    <div class="participant-count">
+                        <strong>4</strong> Participants
+                    </div>
+
+                    <div class="participant-list">
+
+                        <div class="participant-row">
+
+                            <div class="participant-avatar">
+                                <span id="myAvatar">Y</span>
+                            </div>
+
+                            <div class="participant-info">
+                                <strong id="myParticipantName">
+                                    You
+                                </strong>
+                                <span>Host</span>
+                            </div>
+
+                            <span>🎤</span>
+
+                        </div>
+
+
+                        <div class="participant-row">
+
+                            <div class="participant-avatar">
+                                A
+                            </div>
+
+                            <div class="participant-info">
+                                <strong>Alex</strong>
+                                <span>Online</span>
+                            </div>
+
+                            <span>🎤</span>
+
+                        </div>
+
+
+                        <div class="participant-row">
+
+                            <div class="participant-avatar">
+                                S
+                            </div>
+
+                            <div class="participant-info">
+                                <strong>Sarah</strong>
+                                <span>Online</span>
+                            </div>
+
+                            <span>🔇</span>
+
+                        </div>
+
+
+                        <div class="participant-row">
+
+                            <div class="participant-avatar">
+                                R
+                            </div>
+
+                            <div class="participant-info">
+                                <strong>Rahul</strong>
+                                <span>Online</span>
+                            </div>
+
+                            <span>🎤</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Chat -->
+
+                <div class="sidebar-content hidden" id="chatTab">
+
+                    <div class="chat-messages" id="chatMessages">
+
+                        <div class="message">
+
+                            <div class="message-avatar">
+                                A
+                            </div>
+
+                            <div>
+                                <strong>Alex</strong>
+                                <p>Hello everyone! 👋</p>
+                                <small>Just now</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="message">
+
+                            <div class="message-avatar">
+                                S
+                            </div>
+
+                            <div>
+                                <strong>Sarah</strong>
+                                <p>Hi Alex!</p>
+                                <small>Just now</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <form class="chat-input" id="chatForm">
+
+                        <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off">
+
+                        <button type="submit">
+                            ➤
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- Controls -->
+
+        <footer class="controls">
+
+            <div class="control-group">
+
+                <button class="control-btn" id="micBtn" title="Microphone">
+
+                    <span>🎤</span>
+                    <small>Mute</small>
+
+                </button>
+
+
+                <button class="control-btn" id="cameraBtn" title="Camera">
+
+                    <span>📹</span>
+                    <small>Camera</small>
+
+                </button>
+
+
+                <button class="control-btn" id="screenBtn" title="Share Screen">
+
+                    <span>🖥️</span>
+                    <small>Share</small>
+
+                </button>
+
+
+                <button class="control-btn" id="chatBtn" title="Chat">
+
+                    <span>💬</span>
+                    <small>Chat</small>
+
+                </button>
+
+
+                <button class="control-btn" id="participantsBtn" title="Participants">
+
+                    <span>👥</span>
+                    <small>People</small>
+
+                </button>
+
+            </div>
+
+
+            <button class="leave-btn" id="leaveBtn">
+
+                📞 Leave
+
+            </button>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Toast -->
+
+    <div class="toast" id="toast">
+        Copied!
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
